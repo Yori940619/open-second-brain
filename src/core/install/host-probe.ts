@@ -197,7 +197,7 @@ export function createHostProbeRunner(timeoutMs: number): HostProbeRunner {
           stderr: "pipe",
           timeout: timeoutMs,
         });
-        if (r.signalCode !== null) {
+        if (r.signalCode != null) {
           // A killed child has no answer to report, and its partial stdout
           // must not be parsed as one. The signal is named because the
           // timeout kill and a host that crashed arrive the same way, and

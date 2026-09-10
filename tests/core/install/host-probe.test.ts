@@ -172,6 +172,14 @@ describe("the wait is bounded", () => {
     expect(HOST_PROBE_TIMEOUT_MS).toBeGreaterThan(0);
   });
 
+  test("a normally completed probe preserves stdout", () => {
+    const runner = createHostProbeRunner(1_000);
+    const result = runner.run("printf", ["probe answered"], {
+      PATH: process.env["PATH"] ?? "/usr/bin",
+    });
+    expect(result).toEqual({ exitCode: 0, stdout: "probe answered", stderr: "" });
+  });
+
   test("a host that never answers is killed and reported, not waited on", () => {
     // Driven against `sleep`, which stands in for the real obstacle: a
     // host CLI blocking on a network call or an interactive
